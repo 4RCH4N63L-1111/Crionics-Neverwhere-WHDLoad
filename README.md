@@ -11,8 +11,11 @@ working properly on anything faster than a 68000.
 
 ## Installing
 
-The ready-to-use install is in [`dist/Neverwhere-Install`](dist/Neverwhere-Install).
-Copy that drawer to your Amiga and double-click **Install**. It installs from the
+Download **[Neverwhere-Install.lha](https://github.com/4RCH4N63L-1111/Neverwhere-WHDLoad/raw/main/dist/Neverwhere-Install.lha)**
+(5 KB) and unpack it on your Amiga, for example with `lha x Neverwhere-Install.lha RAM:`.
+It contains the drawer [`Neverwhere-Install`](dist/Neverwhere-Install) with the
+installer, the slave, the demo icon and the ReadMe. Open the drawer and double-click
+**Install**. It installs from the
 original disk in DF0: (using DIC from the WHDLoad package) or from an ADF image
 (901120 bytes). The demo disk itself is not included.
 
@@ -79,7 +82,9 @@ developer package:
 WHDINC=/path/to/WHDLoad/Include/whdload.i ./build.sh
 ```
 
-`build.sh` also regenerates the two icons with `tools/mkicon.py`.
+`build.sh` also regenerates the two icons with `tools/mkicon.py` and the
+archive with `tools/mklha.py` (an LHA writer: `-lh5-` compression, level 1
+headers, as Amiga LhA reads them).
 
 ## Tools
 
@@ -90,6 +95,7 @@ WHDINC=/path/to/WHDLoad/Include/whdload.i ./build.sh
 | `tools/dis68k.py` | 68000 disassembler using the system Capstone library |
 | `tools/asm68k.py` | assembler for the slave |
 | `tools/mkicon.py` | Workbench 1.3-style icon writer |
+| `tools/mklha.py` | LHA archive writer (`-lh5-`), used for the release archive |
 | `test/run.sh` | runs FS-UAE and takes screenshots on a headless Hyprland output |
 | `test/mkdebugslave.py` | adds a watchdog to the slave that makes WHDLoad write a memory dump |
 | `test/mkfixadf.py` | patches an ADF of the original disk with the part 3 blitter fix, for comparison on a real Kickstart boot |

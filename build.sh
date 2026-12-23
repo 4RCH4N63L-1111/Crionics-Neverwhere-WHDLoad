@@ -9,4 +9,6 @@ python3 -I tools/asm68k.py src/Neverwhere.asm "$INC" dist/Neverwhere-Install/Nev
 python3 -I tools/mkicon.py dist/Neverwhere-Install/Neverwhere.info WHDLoad SLAVE=Neverwhere.slave PRELOAD
 python3 -I tools/mkicon.py dist/Neverwhere-Install/Install.info C:Installer APPNAME=Neverwhere MINUSER=AVERAGE
 cp dist/Neverwhere-Install/Neverwhere.slave test/hd/Neverwhere/ 2>/dev/null || true
+D=dist/Neverwhere-Install
+python3 -I tools/mklha.py dist/Neverwhere-Install.lha dist $D/Install $D/Install.info $D/Neverwhere.info $D/Neverwhere.slave $D/ReadMe
 ls -l dist/Neverwhere-Install
