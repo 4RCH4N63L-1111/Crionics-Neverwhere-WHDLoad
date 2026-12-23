@@ -113,8 +113,10 @@ above: the archive unpacked with LhA 2.15 ("all files OK"), the
 `Neverwhere-Install` drawer showed with its icon, Install copied the files,
 DIC read the original disk in DF0: into an image identical to the original,
 the new `Neverwhere` drawer got its icon, the demo started from its icon and
-**F10** returned to Workbench. The ADF-file choice in the installer has not
-been tried yet.
+**F10** returned to Workbench. The *ADF disk image file* choice was tested
+the same way: a DMS file is refused with a message to unpack it first, the
+plain ADF is copied to `disk.1` unchanged, re-installing over an existing
+drawer asks before replacing it, and the demo runs from the ADF install.
 
 ## Building
 
