@@ -1,0 +1,120 @@
+;================================================================================
+; Installer script for "Neverwhere" by Crionics (1990), WHDLoad install 1.0
+; installed by 4RCH4N63L-1111
+;
+; Needs Installer 43.3+ and WHDLoad (with DIC in the path for floppy installs).
+; The original disk is not an AmigaDOS volume (the demo overwrites the root
+; block), so it is copied as a raw image with DIC, or taken from an ADF file.
+;================================================================================
+
+(set #version "1.0")
+(set #name "Neverwhere")
+(set #slave "Neverwhere.slave")
+(set #imagesize 901120)
+
+(if (< @installer-version (+ (* 43 65536) 3))
+  (abort "This installation needs Installer version 43.3 or newer.\n\nIt is on Aminet: util/misc/Installer-43_3.lha")
+)
+
+(welcome
+  ("Welcome to the WHDLoad install of\n\n\"%s\" by Crionics (1990)\n\nVersion %s" #name #version)
+)
+
+;------------------------------------------------------------------ WHDLoad check
+(if (= 0 (exists "C:WHDLoad" (noreq)))
+  (if (= 0 (run "Which WHDLoad >NIL:"))
+    (message "\nWHDLoad was not found in C: or the path.\n\nThe demo will be installed anyway, but you need WHDLoad to run it. Get it from http://www.whdload.de")
+  )
+)
+
+;------------------------------------------------------------------ destination
+(set #dest
+  (askdir
+    (prompt ("Where should \"%s\" be installed?\n\nA drawer \"%s\" will be created there." #name #name))
+    (help @askdir-help)
+    (default @default-dest)
+  )
+)
+(set @default-dest #dest)
+(set #dest (tackon #dest #name))
+
+(if (exists #dest)
+  (if (= 0
+        (askbool
+          (prompt ("\"%s\" already exists.\n\nInstall over it? Files of an earlier install are replaced." #dest))
+          (help @askbool-help)
+          (choices "Replace" "Quit")
+        ))
+    (exit (quiet))
+  )
+  (makedir #dest (help @makedir-help))
+)
+
+;------------------------------------------------------------------ program files
+(copyfiles
+  (prompt "Copying the slave")
+  (help @copyfiles-help)
+  (source #slave)
+  (dest #dest)
+)
+(copyfiles
+  (prompt "Copying the ReadMe")
+  (help @copyfiles-help)
+  (source "ReadMe")
+  (dest #dest)
+)
+(copyfiles
+  (prompt "Copying the icon")
+  (help @copyfiles-help)
+  (source ("%s.info" #name))
+  (dest #dest)
+)
+
+;------------------------------------------------------------------ disk image
+(set #source
+  (askchoice
+    (prompt "Where is the demo disk?")
+    (help "DIC reads the original floppy in DF0: and writes it to \"disk.1\".\n\nIf you already have the disk as an ADF file (901120 bytes, not DMS), pick the second choice and it will be copied as \"disk.1\".")
+    (choices "Original floppy disk in DF0:" "ADF disk image file")
+    (default 0)
+  )
+)
+
+(if (= #source 0)
+  (
+    (message "\nInsert the \"Neverwhere\" disk into DF0:\n\nThe disk is not a DOS disk, so Workbench will show it as \"DF0:????\" (or NDOS). That is normal.")
+    (working "Reading the disk with DIC")
+    (if (<> 0 (run ("CD \"%s\"\nDIC FD=1 LD=1 SIZE=%ld PEDANTIC >CON:0/20/640/100/DIC/AUTO/CLOSE" #dest #imagesize)))
+      (abort "DIC could not read the disk.\n\nClean the drive and try again, or install from an ADF file.")
+    )
+  )
+  (
+    (set #adf
+      (askfile
+        (prompt "Select the Neverwhere ADF file (901120 bytes)")
+        (help @askfile-help)
+        (default "")
+      )
+    )
+    (if (<> #imagesize (getsize #adf))
+      (abort ("\"%s\" is not a plain 880K ADF (it is %ld bytes, expected %ld).\n\nUnpack DMS or zipped images first." #adf (getsize #adf) #imagesize))
+    )
+    (copyfiles
+      (prompt "Copying the disk image")
+      (help @copyfiles-help)
+      (source #adf)
+      (dest #dest)
+      (newname "disk.1")
+    )
+  )
+)
+
+(if (<> #imagesize (getsize (tackon #dest "disk.1")))
+  (abort ("The disk image in \"%s\" is incomplete.\n\nPlease run the installer again." #dest))
+)
+
+;------------------------------------------------------------------ done
+(set @default-dest #dest)
+(exit
+  ("\"%s\" is installed in\n\n%s\n\nDouble-click its icon to start. F10 quits back to Workbench." #name #dest)
+)

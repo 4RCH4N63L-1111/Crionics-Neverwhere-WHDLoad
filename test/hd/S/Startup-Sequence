@@ -1,0 +1,4 @@
+Echo "Neverwhere WHDLoad test"
+CD DH0:Neverwhere
+DH0:C/WHDLoad Neverwhere.slave PRELOAD CoreDump NoReq
+Echo "WHDLoad returned"

@@ -1,0 +1,15 @@
+# third-party material: the demo disk, its unpacked parts and WHDLoad itself
+dl/
+*.adf
+*.dms
+disk.1
+test/hd/C/
+test/hd/C.uaem
+test/hd/Neverwhere/
+# WHDLoad dumps
+.whdl_*
+# local notes and screenshots
+CLAUDE.md
+screengrab.png
+*.png
+__pycache__/

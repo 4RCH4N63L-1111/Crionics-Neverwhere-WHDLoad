@@ -1,0 +1,70 @@
+Neverwhere - WHDLoad install 1.0
+================================
+
+Demo:       Neverwhere by Crionics
+Released:   August 1990, Bounty Copy-Party (1st in the Amiga demo competition)
+Installed:  4RCH4N63L-1111, 22.12.2026
+
+Requirements
+------------
+ - WHDLoad 10 or newer (in C: or the path)
+ - 512K chip memory plus about 8K of any other memory
+ - Kickstart 2.0 or newer (needed by WHDLoad; the demo itself runs without
+   the operating system)
+ - any CPU from 68000 to 68060
+ - the original disk, or an ADF image of it (901120 bytes)
+
+Installing
+----------
+Double-click "Install". You can install either from the original floppy in
+DF0: (needs DIC from the WHDLoad package in the path) or from an ADF file.
+The disk is copied to "disk.1" in the new "Neverwhere" drawer.
+
+The original disk is not an AmigaDOS volume: the demo's data overwrites the
+root block. Workbench shows it as "DF0:????" or NDOS, which is normal.
+
+Quitting
+--------
+F10 returns to Workbench at any time. When the end scroller finishes, the
+original reboots; this install returns to Workbench instead.
+
+What the slave does
+-------------------
+ - loads the boot program and the three later parts from disk.1 instead of
+   the original MFM trackloader
+ - skips the graphics.library call (only used to restore the screen on an
+   exit that never happens)
+ - part 3 took random numbers from the Kickstart ROM at $FD0000; it now reads
+   them from its own memory
+ - keeps the keyboard interrupt on so the quit key works on every CPU
+ - moves the stack out of chip memory: parts 3 and 5 unpack right up to the
+   end of chip memory, where the original relied on the OS stack being in
+   slow/fast memory
+ - fast CPU fixes (the original only works properly on a 68000):
+   - part 3 started blits without waiting for the blitter; the sine
+     scroller broke up into dots on faster CPUs
+   - the intro and part 4 blitter interrupts used a register that the music
+     player may be borrowing; on a fast CPU the intro froze
+   - part 5 rewrote the address of a jump just before executing it; 68020
+     and later CPUs ran the old address and crashed
+   - main loops synchronised to a single raster line ran several times per
+     frame on fast CPUs, so the music and effects sped up
+   - part 3 wrote to $CFFF00 (A500 slow memory, never read back); removed,
+     as WHDLoad's MMU protection stops it on 68040/68060
+   - the music players set a channel's volume with a byte write that only
+     works on 68000-68030; on 68040/68060 the channel went silent and the
+     chorus/echo of the intro melody was lost
+   - the music players' pauses between stopping and restarting a channel
+     were delay loops, far too short on fast CPUs; now timed by the beam
+   - the loader starfield took each star's position from the beam position;
+     on fast CPUs the stars started out in diagonal lines. A random number
+     generator is used instead
+   - the caches are switched off, as part 3 modifies its own code
+ - the starfield loader screen before the demo is shown for 5 seconds; from
+   floppy it was up for the whole load, under WHDLoad it would flash past
+
+Tested
+------
+FS-UAE with WHDLoad 20.1 and Kickstart 3.1 on 68020, 68030, 68040 and 68060 with
+real blitter timing: the whole demo plays and returns to the shell. The
+original disk was compared on an A500 (68000, Kickstart 1.3).
