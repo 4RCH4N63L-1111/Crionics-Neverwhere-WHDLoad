@@ -11,22 +11,43 @@ working properly on anything faster than a 68000.
 
 ## Installing
 
-Download **[Neverwhere-Install.lha](https://github.com/4RCH4N63L-1111/Neverwhere-WHDLoad/raw/main/dist/Neverwhere-Install.lha)**
-(5 KB) and unpack it on your Amiga, for example with `lha x Neverwhere-Install.lha RAM:`.
-It contains the drawer [`Neverwhere-Install`](dist/Neverwhere-Install) with the
-installer, the slave, the demo icon and the ReadMe. Open the drawer and double-click
-**Install**. It installs from the
-original disk in DF0: (using DIC from the WHDLoad package) or from an ADF image
-(901120 bytes). The demo disk itself is not included.
+You need the original Neverwhere disk; it is not included here.
+
+1. **Download** [Neverwhere-Install.lha](https://github.com/4RCH4N63L-1111/Neverwhere-WHDLoad/raw/main/dist/Neverwhere-Install.lha)
+   (5 KB) and copy it to your Amiga.
+2. **Unpack** it, for example in a Shell:
+
+   ```
+   lha x Neverwhere-Install.lha RAM:
+   ```
+
+   This creates the drawer `Neverwhere-Install` with the installer, the slave,
+   the demo icon and the ReadMe. The drawer has no icon of its own, so open it from
+   the Shell or use *Show → All Files* in Workbench to see it.
+3. **Start the installer**: open the `Neverwhere-Install` drawer and double-click
+   **Install**. Choose where the demo should go; a drawer called `Neverwhere` is
+   created there.
+4. **Insert the original disk** when the installer asks which source to use: pick
+   *Original floppy disk in DF0:*, put the Neverwhere disk into DF0: and continue.
+   DIC (from the WHDLoad package) copies the whole disk to the file `disk.1`.
+   Workbench shows the disk as `DF0:????` or *NDOS*, which is normal: it is not an
+   AmigaDOS disk.
+5. **Run the demo** by opening the new `Neverwhere` drawer and double-clicking the
+   `Neverwhere` icon. The installer does not give the drawer an icon, so it too
+   shows up with *Show → All Files*.
+   F10 quits back to Workbench at any time, and when the end scroller finishes
+   it returns to Workbench instead of rebooting.
+
+Already have the disk as an ADF image (901120 bytes, not DMS)? Pick *ADF disk image
+file* in step 4 instead and select the file.
 
 Requirements:
 
-- WHDLoad 10 or newer and Kickstart 2.0 or newer (needed by WHDLoad)
+- WHDLoad 10 or newer, with DIC, in `C:` or the path
+- Installer 43.3 or newer
+- Kickstart 2.0 or newer (needed by WHDLoad)
 - 512K chip memory plus about 8K of other memory
 - any CPU from 68000 to 68060
-
-F10 quits back to Workbench. When the end scroller finishes, the install returns
-to Workbench instead of rebooting.
 
 ## What the slave changes
 
