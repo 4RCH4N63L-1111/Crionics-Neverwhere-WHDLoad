@@ -15,7 +15,7 @@ to watch the whole demo with sound on YouTube (RetroDemoScene,
 
 You need the original Neverwhere disk; it is not included here.
 
-1. **Download** [Neverwhere-Install.lha](https://github.com/4RCH4N63L-1111/Neverwhere-WHDLoad/raw/main/dist/Neverwhere-Install.lha)
+1. **Download** [Neverwhere-Install.lha](https://github.com/4RCH4N63L-1111/Crionics-Neverwhere-WHDLoad/raw/main/dist/Neverwhere-Install.lha)
    (5 KB) and copy it to your Amiga.
 2. **Unpack** it, for example in a Shell:
 
