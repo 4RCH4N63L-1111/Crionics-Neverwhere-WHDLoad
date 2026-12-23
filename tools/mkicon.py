@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Write a Workbench 1.3-compatible project icon for the WHDLoad install.
-mkicon.py out.info defaulttool [tooltype ...]"""
+"""Write a Workbench 1.3-compatible icon for the WHDLoad install.
+mkicon.py out.info defaulttool [tooltype ...]     project icon
+mkicon.py --drawer out.info                       drawer icon"""
 import struct, sys
 
 W, H = 48, 22
@@ -49,7 +50,22 @@ def string(s):
     b = s.encode('latin-1') + b'\0'
     return struct.pack('>I', len(b)) + b
 
-def main(out, tool, *tooltypes):
+def drawerdata():
+    # struct NewWindow (48 bytes) + dd_CurrentX/Y: the drawer window Workbench
+    # opens (left, top, width, height, pens, IDCMP, flags, 5 pointers,
+    # min/max size, type WBENCHSCREEN)
+    nw = struct.pack('>hhhhBBIIIIIIIhhHHH', 50, 30, 320, 110, 255, 255, 0, 0,
+                     0, 0, 0, 0, 0, 90, 40, 0xFFFF, 0xFFFF, 1)
+    assert len(nw) == 48
+    return nw + struct.pack('>ii', 0, 0)
+
+
+def main(*args):
+    drawer = args[0] == '--drawer'
+    if drawer:
+        out, tool, tooltypes = args[1], None, ()
+    else:
+        out, tool, tooltypes = args[0], args[1], args[2:]
     gadget = struct.pack('>IhhhhHHHIIIIIHI',
                          0, 0, 0, W, H + 1,
                          0x0006,          # GADGIMAGE | GADGHIMAGE (second image when selected)
@@ -58,13 +74,22 @@ def main(out, tool, *tooltypes):
                          1, 1, 0, 0, 0,   # GadgetRender, SelectRender present
                          0, 1)            # GadgetID, UserData = WB_DISKREVISION
     do = struct.pack('>HH', 0xE310, 1) + gadget + struct.pack('>BBIIIIIII',
-                         4, 0,            # WBPROJECT
-                         1, 1,            # DefaultTool, ToolTypes present
+                         2 if drawer else 4, 0,     # WBDRAWER / WBPROJECT
+                         0 if drawer else 1,        # DefaultTool present
+                         0 if drawer else 1,        # ToolTypes present
                          0x80000000, 0x80000000,   # NO_ICON_POSITION
-                         0, 0, 8192)      # DrawerData, ToolWindow, StackSize
+                         1 if drawer else 0,        # DrawerData present
+                         0, 8192 if not drawer else 0)  # ToolWindow, StackSize
     assert len(do) == 78
-    data = do + image(picture(False)) + image(picture(True)) + string(tool)
-    data += struct.pack('>I', (len(tooltypes) + 1) * 4) + b''.join(string(t) for t in tooltypes)
+    data = do
+    if drawer:
+        data += drawerdata()
+    data += image(picture(False)) + image(picture(True))
+    if not drawer:
+        data += string(tool)
+        data += struct.pack('>I', (len(tooltypes) + 1) * 4) + b''.join(string(t) for t in tooltypes)
+    else:
+        data += struct.pack('>IH', 0, 0)  # OS 2.x drawer data: dd_Flags, dd_ViewModes (default)
     open(out, 'wb').write(data)
     print('wrote', out, len(data), 'bytes')
 

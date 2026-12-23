@@ -21,9 +21,8 @@ You need the original Neverwhere disk; it is not included here.
    lha x Neverwhere-Install.lha RAM:
    ```
 
-   This creates the drawer `Neverwhere-Install` with the installer, the slave,
-   the demo icon and the ReadMe. The drawer has no icon of its own, so open it from
-   the Shell or use *Show → All Files* in Workbench to see it.
+   This creates the drawer `Neverwhere-Install`, with its own icon, holding the
+   installer, the slave, the demo icon and the ReadMe.
 3. **Start the installer**: open the `Neverwhere-Install` drawer and double-click
    **Install**. Choose where the demo should go; a drawer called `Neverwhere` is
    created there.
