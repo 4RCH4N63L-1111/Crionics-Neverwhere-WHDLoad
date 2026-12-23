@@ -105,7 +105,16 @@ FS-UAE with WHDLoad 20.1, real blitter timing, the whole demo played through:
 | A1200 | 68030, 68040, 68060 | 3.1 | 2 MB chip + 8 MB fast | plays and returns to the shell |
 
 The original disk on an A500 (68000, Kickstart 1.3) was used as the reference,
-including recordings of the music. Not yet tested: the Install script itself.
+including recordings of the music.
+
+The whole installation was also run under emulation on Workbench 3.1 (A1200,
+Kickstart 3.1, Commodore Installer 43.3, WHDLoad 19.1), following the steps
+above: the archive unpacked with LhA 2.15 ("all files OK"), the
+`Neverwhere-Install` drawer showed with its icon, Install copied the files,
+DIC read the original disk in DF0: into an image identical to the original,
+the new `Neverwhere` drawer got its icon, the demo started from its icon and
+**F10** returned to Workbench. The ADF-file choice in the installer has not
+been tried yet.
 
 ## Building
 
@@ -131,6 +140,7 @@ headers, as Amiga LhA reads them).
 | `tools/asm68k.py` | assembler for the slave |
 | `tools/mkicon.py` | Workbench 1.3-style icon writer |
 | `tools/mklha.py` | LHA archive writer (`-lh5-`), used for the release archive |
+| `test/click.asm` | small Amiga tool that sends mouse clicks and keys through input.device, used to drive Workbench and the installer in emulation |
 | `test/run.sh` | runs FS-UAE and takes screenshots on a headless Hyprland output |
 | `test/mkdebugslave.py` | adds a watchdog to the slave that makes WHDLoad write a memory dump |
 | `test/mkfixadf.py` | patches an ADF of the original disk with the part 3 blitter fix, for comparison on a real Kickstart boot |

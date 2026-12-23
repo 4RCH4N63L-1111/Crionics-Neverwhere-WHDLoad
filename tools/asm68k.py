@@ -138,13 +138,14 @@ class Asm:
 
         if base in ('rts', 'rte'): return W(0x4e75 if base == 'rts' else 0x4e73)
 
-        if base in ('bra', 'bsr', 'beq', 'bne', 'dbf'):
+        if base in ('bra', 'bsr', 'bhi', 'bls', 'bcc', 'bcs', 'bne', 'beq', 'bpl', 'bmi', 'bge', 'blt', 'bgt', 'ble', 'dbf'):
             tgt = O[0][1] if base != 'dbf' else O[1][1]
             if base == 'dbf':
                 d = tgt - (pc + 2)
                 if s.pass2: s.chk16(d)
                 return W(0x51c8 | O[0][1], d)
-            cc = {'bra': 0, 'bsr': 1, 'bne': 6, 'beq': 7}[base]
+            cc = {'bra': 0, 'bsr': 1, 'bhi': 2, 'bls': 3, 'bcc': 4, 'bcs': 5, 'bne': 6, 'beq': 7,
+                  'bpl': 10, 'bmi': 11, 'bge': 12, 'blt': 13, 'bgt': 14, 'ble': 15}[base]
             d = tgt - (pc + 2)
             if sz == 'b':
                 if s.pass2 and not (-128 <= d <= 127 and d != 0): raise SystemExit('short branch out of range at %x' % pc)
@@ -191,6 +192,11 @@ class Asm:
             m, r, ext = s.ea(O[1], pc + 2 + len(imm), size)
             op = {'and': 0x0200, 'or': 0x0000, 'cmp': 0x0c00, 'add': 0x0600, 'sub': 0x0400, 'eor': 0x0a00}[base]
             return W(op | (size << 6) | (m << 3) | r) + imm + ext
+
+        if base in ('add', 'sub') and O[1][0] == 'd':  # add/sub <ea>,Dn
+            size = SIZES[sz]
+            m, r, ext = s.ea(O[0], pc + 2, size)
+            return W((0xd000 if base == 'add' else 0x9000) | (O[1][1] << 9) | (size << 6) | (m << 3) | r) + ext
 
         if base == 'cmp' and O[1][0] == 'd':
             size = SIZES[sz]
