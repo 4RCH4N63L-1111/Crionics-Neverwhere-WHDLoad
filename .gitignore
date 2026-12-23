@@ -13,3 +13,5 @@ CLAUDE.md
 screengrab.png
 *.png
 __pycache__/
+# Kickstart ROMs (copyrighted)
+*.rom

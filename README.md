@@ -5,9 +5,11 @@ Amiga demo that won the demo competition at the Bounty Copy-Party in August 1990
 It runs the floppy-only demo from hard disk and fixes the bugs that stopped it
 working properly on anything faster than a 68000.
 
-[![Crionics - Neverwhere - Amiga Demo (50 FPS)](https://img.youtube.com/vi/WiyjS3BRgGQ/hqdefault.jpg)](https://www.youtube.com/watch?v=WiyjS3BRgGQ)
+[![Neverwhere running under WHDLoad: the pyramid intro, the title and part 3](media/neverwhere.gif)](https://www.youtube.com/watch?v=WiyjS3BRgGQ)
 
-*Click the picture to watch the demo on YouTube (RetroDemoScene).*
+*Neverwhere running from this install in FS-UAE (A1200, 68020). Click the clip
+to watch the whole demo with sound on YouTube (RetroDemoScene,
+"Crionics - Neverwhere - Amiga Demo (50 FPS)").*
 
 ## Installing
 
@@ -31,11 +33,9 @@ You need the original Neverwhere disk; it is not included here.
    DIC (from the WHDLoad package) copies the whole disk to the file `disk.1`.
    Workbench shows the disk as `DF0:????` or *NDOS*, which is normal: it is not an
    AmigaDOS disk.
-5. **Run the demo** by opening the new `Neverwhere` drawer and double-clicking the
-   `Neverwhere` icon. The installer does not give the drawer an icon, so it too
-   shows up with *Show → All Files*.
-   F10 quits back to Workbench at any time, and when the end scroller finishes
-   it returns to Workbench instead of rebooting.
+5. **Run the demo** by opening the new `Neverwhere` drawer (the installer gives it
+   a drawer icon) and double-clicking the `Neverwhere` icon.
+   Press **F10** to quit back to Workbench (see [Quitting the demo](#quitting-the-demo)).
 
 Already have the disk as an ADF image (901120 bytes, not DMS)? Pick *ADF disk image
 file* in step 4 instead and select the file.
@@ -45,8 +45,15 @@ Requirements:
 - WHDLoad 10 or newer, with DIC, in `C:` or the path
 - Installer 43.3 or newer
 - Kickstart 2.0 or newer (needed by WHDLoad)
-- 512K chip memory plus about 8K of other memory
+- 512K chip memory plus at least 512K of other memory: a trapdoor slow-RAM
+  expansion (a standard 1 MB A500) or fast RAM; a bare 512K Amiga is not enough
 - any CPU from 68000 to 68060
+
+## Quitting the demo
+
+Press **F10** at any time to quit the demo and return to Workbench. When the end
+scroller finishes, the original demo reboots the Amiga; this install returns to
+Workbench instead.
 
 ## What the slave changes
 
@@ -86,11 +93,19 @@ Every patch, and the original bytes it replaces, is documented in the header of
 
 ## Tested
 
-FS-UAE with WHDLoad 20.1 and Kickstart 3.1 on 68020, 68030, 68040 and 68060 with
-real blitter timing: the whole demo plays and returns to the shell. The original
-disk on an A500 (68000, Kickstart 1.3) was used as the reference, including
-recordings of the music. Not yet tested: a 68000 under WHDLoad, and the Install
-script itself.
+FS-UAE with WHDLoad 20.1, real blitter timing, the whole demo played through:
+
+| Machine | CPU | Kickstart | Memory | Result |
+|---|---|---|---|---|
+| A500 (cycle-exact) | 68000 | 2.04 | 512K chip + 512K fast | plays and returns to the shell |
+| A500 (cycle-exact) | 68000 | 2.04 | 512K chip + 1 MB fast | plays every part, with and without `PRELOAD` |
+| A500 (cycle-exact) | 68000 | 2.04 | 512K chip + 512K slow | starts normally |
+| A500 (cycle-exact) | 68000 | 2.04 | 512K chip only | WHDLoad stops: not enough memory |
+| A1200 (cycle-exact) | 68020 | 3.1 | 2 MB chip + 8 MB fast | plays and returns to the shell |
+| A1200 | 68030, 68040, 68060 | 3.1 | 2 MB chip + 8 MB fast | plays and returns to the shell |
+
+The original disk on an A500 (68000, Kickstart 1.3) was used as the reference,
+including recordings of the music. Not yet tested: the Install script itself.
 
 ## Building
 

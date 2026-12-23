@@ -47,7 +47,7 @@
         ))
     (exit (quiet))
   )
-  (makedir #dest (help @makedir-help))
+  (makedir #dest (help @makedir-help) (infos))
 )
 
 ;------------------------------------------------------------------ program files
